@@ -18,7 +18,7 @@ module Bosh::Director
         unless subnets.empty?
           prefix = subnets.first.prefix
         else
-          prefix = 32
+          prefix = "32"
         end
 
         cloud_properties = safe_property(network_spec, 'cloud_properties', class: Hash, default: {})

@@ -335,7 +335,7 @@ describe Bosh::Director::DeploymentPlan::ManualNetworkSubnet do
           'range' => '192.168.0.0/24',
           'gateway' => '192.168.0.254',
           'cloud_properties' => {'foo' => 'bar'},
-          'prefix' => 25
+          'prefix' => '25'
         },
         [],
       )
@@ -343,7 +343,7 @@ describe Bosh::Director::DeploymentPlan::ManualNetworkSubnet do
       expect(subnet.range.to_cidr_s).to eq('192.168.0.0/24')
       expect(subnet.netmask).to eq('255.255.255.0')
       expect(subnet.gateway).to eq('192.168.0.254')
-      expect(subnet.prefix).to eq(25)
+      expect(subnet.prefix).to eq('25')
       expect(subnet.dns).to eq(nil)
     end
 
@@ -355,7 +355,7 @@ describe Bosh::Director::DeploymentPlan::ManualNetworkSubnet do
           'range' => '192.168.0.0/24',
           'gateway' => '192.168.0.254',
           'cloud_properties' => {'foo' => 'bar'},
-          'prefix' => 23
+          'prefix' => '23'
         },
         [],
       )}.to raise_error(Bosh::Director::NetworkPrefixSizeTooBig,
@@ -370,7 +370,7 @@ describe Bosh::Director::DeploymentPlan::ManualNetworkSubnet do
           'gateway' => '192.168.0.254',
           'static' => ['192.168.0.64','192.168.0.128','192.168.0.191'],
           'cloud_properties' => {'foo' => 'bar'},
-          'prefix' => 26
+          'prefix' => '26'
         },
         [],
       )}.to raise_error(Bosh::Director::NetworkPrefixStaticIpNotBaseAddress,

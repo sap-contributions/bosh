@@ -63,15 +63,7 @@ module Bosh::Director
     end
 
     def resolve_ip(ip)
-#      if !ip.to_s.match?(/\//)
       @ip = IpAddrOrCidr.new(ip)
-#      else
-#        if IpAddrOrCidr.new(ip).ipv6?
-#          @ip = IpAddrOrCidr.new("#{ip}/128")
-#        else
-#          @ip = IpAddrOrCidr.new("#{ip}/32")
-#        end
-#      end
     end
 
     def resolve_type(type)

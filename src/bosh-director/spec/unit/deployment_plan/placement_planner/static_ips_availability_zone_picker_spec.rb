@@ -382,8 +382,8 @@ module Bosh::Director::DeploymentPlan
             let(:static_ips) { ['192.168.1.10', '192.168.2.10'] }
             let(:existing_instances) do
               [
-                existing_instance_with_az_and_ips('zone1', ['3232235786']),
-                existing_instance_with_az_and_ips('zone2', ['3232236042']),
+                existing_instance_with_az_and_ips('zone1', ['192.168.1.10/32']),
+                existing_instance_with_az_and_ips('zone2', ['192.168.2.10/32']),
               ]
             end
 

@@ -22,6 +22,7 @@ module Bosh::Director::DeploymentPlan
           end
 
           if desired_reservation
+
             @logger.debug(
               "For desired reservation #{desired_reservation} found existing reservation " \
               "on the same network #{existing_reservation}",

@@ -79,9 +79,9 @@ module Bosh::Director
 
           if prefix.nil?
             if range.ipv6?
-              prefix = 128
+              prefix = "128"
             else
-              prefix = 32
+              prefix = "32"
             end
           else
             if range.prefix > prefix.to_i
@@ -134,7 +134,7 @@ module Bosh::Director
         @availability_zone_names = availability_zone_names
         @restricted_ips = restricted_ips
         @static_ips = static_ips
-        @prefix = prefix
+        @prefix = prefix.to_s
       end
 
       def overlaps?(subnet)

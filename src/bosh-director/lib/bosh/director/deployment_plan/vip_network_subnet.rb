@@ -11,7 +11,7 @@ module Bosh::Director
 
         prefix = safe_property(subnet_spec, 'prefix', optional: true)
         if prefix.nil?
-          prefix = 32
+          prefix = "32"
         end
 
         static_property = safe_property(subnet_spec, 'static', class: Array, default: [])
@@ -27,7 +27,7 @@ module Bosh::Director
       def initialize(static_ips, availability_zone_names, prefix)
         @static_ips = static_ips
         @availability_zone_names = availability_zone_names
-        @prefix = prefix
+        @prefix = prefix.to_s
       end
 
       def is_reservable?(ip)
