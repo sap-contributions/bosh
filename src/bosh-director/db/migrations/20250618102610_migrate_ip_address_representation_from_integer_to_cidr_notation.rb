@@ -16,7 +16,7 @@ Sequel.migration do
     from(:ip_addresses).each do |row|
       cidr_notation = row[:address_str]
 
-      ip_addr = IPAddr.new(cidr_notation)
+      ip_addr = Bosh::Director::IpAddrOrCidr.new(cidr_notation)
 
       # Convert IPAddr object back to integer
       integer_representation = ip_addr.to_i
