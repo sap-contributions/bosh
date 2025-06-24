@@ -2,6 +2,9 @@ Sequel.migration do
   up do
     # Iterate over each record to convert integer IP to CIDR notation
     from(:ip_addresses).each do |row|
+      if row[:address_str].include?('/')
+        return # Skip rows that already have CIDR notation
+      end
       integer_representation = row[:address_str].to_i
 
       # Convert the integer to IPAddr object
